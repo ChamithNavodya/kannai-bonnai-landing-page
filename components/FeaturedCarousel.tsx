@@ -1,27 +1,61 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PlayIcon } from "@heroicons/react/24/solid";
+import { PlayIcon, ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
+import { useRef } from "react";
 
-const videos = [1, 2, 3, 4, 5];
+const videos = [1, 2, 3, 4, 5, 6, 7, 8];
 
 export function FeaturedCarousel() {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: "left" | "right") => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 340; // Card width + gap
+      scrollContainerRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <section className="py-20 bg-gray-50 dark:bg-gray-900/50">
-      <div className="max-w-6xl mx-auto px-4 mb-8">
-        <h2 className="text-3xl font-bold mb-2">Featured Videos</h2>
-        <p className="text-gray-600 dark:text-gray-400">
-          Hand-picked favorites you shouldn't miss.
-        </p>
+      <div className="max-w-6xl mx-auto px-4 mb-8 flex items-end justify-between">
+        <div>
+          <h2 className="text-3xl font-bold mb-2">Featured Videos</h2>
+          <p className="text-gray-600 dark:text-gray-400">
+            Hand-picked favorites you shouldn't miss.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button
+            onClick={() => scroll("left")}
+            className="p-2 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-primary hover:text-black transition-colors"
+            aria-label="Scroll Left"
+          >
+            <ChevronLeftIcon className="w-6 h-6" />
+          </button>
+          <button
+            onClick={() => scroll("right")}
+            className="p-2 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-primary hover:text-black transition-colors"
+            aria-label="Scroll Right"
+          >
+            <ChevronRightIcon className="w-6 h-6" />
+          </button>
+        </div>
       </div>
 
-      <div className="overflow-x-auto pb-8 hide-scrollbar">
-        <div className="flex gap-6 px-4 max-w-6xl mx-auto">
+      <div
+        ref={scrollContainerRef}
+        className="max-w-6xl mx-auto px-4 overflow-x-auto pb-8 hide-scrollbar scroll-smooth"
+      >
+        <div className="flex gap-6">
           {videos.map((i) => (
             <motion.div
               key={i}
               whileHover={{ y: -10 }}
-              className="flex-shrink-0 w-80 bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 group cursor-pointer"
+              className="glass flex-shrink-0 w-80 rounded-xl overflow-hidden group cursor-pointer"
             >
               <div className="relative aspect-video bg-gray-200 dark:bg-gray-700">
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">

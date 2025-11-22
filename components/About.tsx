@@ -41,7 +41,7 @@ export function About() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 + 0.4 }}
-              className="p-6 rounded-2xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800"
+              className="p-6 rounded-2xl glass"
             >
               <div className="text-4xl font-black text-primary mb-2">
                 {stat.value}

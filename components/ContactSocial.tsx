@@ -36,18 +36,18 @@ export function ContactSocial() {
             <input
               type="text"
               placeholder="Name"
-              className="px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
+              className="px-4 py-3 rounded-lg glass border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
             />
             <input
               type="email"
               placeholder="Email"
-              className="px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
+              className="px-4 py-3 rounded-lg glass border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
           <textarea
             rows={4}
             placeholder="Message"
-            className="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full px-4 py-3 rounded-lg glass border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
           />
           <motion.button
             whileHover={{ scale: 1.02 }}

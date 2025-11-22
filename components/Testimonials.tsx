@@ -22,53 +22,39 @@ const testimonials = [
 ];
 
 export function Testimonials() {
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
-    <section className="py-20 bg-primary text-black overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 text-center">
-        <h2 className="text-3xl font-bold mb-12">What Fans Say</h2>
+    <section className="py-20 bg-gray-50 dark:bg-gray-900/50">
+      <div className="max-w-6xl mx-auto px-4">
+        <h2 className="text-3xl font-bold mb-12 text-center">What Fans Say</h2>
 
-        <div className="relative max-w-3xl mx-auto h-48">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: 100 }}
-              animate={{
-                opacity: index === current ? 1 : 0,
-                x: index === current ? 0 : -100,
-                pointerEvents: index === current ? "auto" : "none",
-              }}
-              transition={{ duration: 0.5 }}
-              className="absolute inset-0 flex flex-col items-center justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="glass p-8 rounded-2xl relative"
             >
-              <p className="text-2xl md:text-3xl font-medium mb-6">
-                "{item.text}"
+              <div className="absolute -top-4 left-8 text-6xl text-primary opacity-50 font-serif">
+                "
+              </div>
+              <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 relative z-10">
+                {item.text}
               </p>
-              <div>
-                <div className="font-bold text-lg">{item.author}</div>
-                <div className="text-black/60 text-sm">{item.role}</div>
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-orange-400 flex items-center justify-center text-black font-bold">
+                  {item.author[0]}
+                </div>
+                <div>
+                  <div className="font-bold">{item.author}</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400">
+                    {item.role}
+                  </div>
+                </div>
               </div>
             </motion.div>
-          ))}
-        </div>
-
-        <div className="flex justify-center gap-2 mt-8">
-          {testimonials.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrent(index)}
-              className={`w-3 h-3 rounded-full transition-colors ${
-                index === current ? "bg-black" : "bg-black/20"
-              }`}
-            />
           ))}
         </div>
       </div>

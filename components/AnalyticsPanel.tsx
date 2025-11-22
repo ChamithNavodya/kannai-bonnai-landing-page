@@ -36,7 +36,7 @@ export function AnalyticsPanel() {
 
   return (
     <section className="py-20 max-w-6xl mx-auto px-4">
-      <div className="bg-black text-white rounded-3xl p-8 md:p-12 shadow-2xl overflow-hidden relative">
+      <div className="glass text-foreground rounded-3xl p-8 md:p-12 shadow-2xl overflow-hidden relative">
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 blur-3xl rounded-full -mr-32 -mt-32" />
         
         <div className="relative z-10">

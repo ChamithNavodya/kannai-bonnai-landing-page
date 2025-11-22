@@ -33,7 +33,7 @@ export function Schedule() {
               transition={{ delay: index * 0.1 }}
               className={`p-6 rounded-xl border ${
                 item.active
-                  ? "bg-white dark:bg-gray-800 border-primary/30 shadow-lg shadow-primary/5"
+                  ? "glass border-primary/30 shadow-lg shadow-primary/5"
                   : "bg-gray-100 dark:bg-gray-900 border-transparent opacity-50"
               }`}
             >

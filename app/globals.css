@@ -24,6 +24,14 @@
   --foreground: #ededed;
 }
 
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-lg;
+}
+
+.dark .glass {
+  @apply bg-black/20 border-white/10;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

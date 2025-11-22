@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export function Newsletter() {
   return (
     <section className="py-20 max-w-6xl mx-auto px-4">
-      <div className="max-w-4xl mx-auto bg-gray-50 dark:bg-gray-900 rounded-3xl p-8 md:p-16 text-center border border-gray-100 dark:border-gray-800">
+      <div className="max-w-4xl mx-auto glass rounded-3xl p-8 md:p-16 text-center">
         <h2 className="text-3xl font-bold mb-4">Join the Inner Circle</h2>
         <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-lg mx-auto">
           Get exclusive behind-the-scenes content, early access to merchandise,

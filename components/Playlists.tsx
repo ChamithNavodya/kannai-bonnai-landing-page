@@ -27,7 +27,7 @@ export function Playlists() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ scale: 1.05 }}
-              className={`relative h-64 rounded-2xl overflow-hidden cursor-pointer group shadow-lg`}
+              className={`relative h-64 rounded-2xl overflow-hidden cursor-pointer group shadow-lg glass`}
             >
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${playlist.color} opacity-80 group-hover:opacity-100 transition-opacity`}

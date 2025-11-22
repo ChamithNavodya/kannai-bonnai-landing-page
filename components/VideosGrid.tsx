@@ -53,7 +53,7 @@ export function VideosGrid() {
               key={video.id}
               className="group cursor-pointer"
             >
-              <div className="relative aspect-video bg-gray-200 dark:bg-gray-800 rounded-xl overflow-hidden mb-3">
+              <div className="relative aspect-video glass rounded-xl overflow-hidden mb-3">
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
                   <PlayIcon className="w-12 h-12 text-white" />
                 </div>
