@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kannai Bonnai Landing Page
+
+A modern, energetic landing page for the YouTube channel "Kannai Bonnai", built with Next.js, TailwindCSS, and Framer Motion.
+
+## Features
+
+- **Modern Design**: Dark mode first, energetic colors (`#fffc00`), and glassmorphism effects.
+- **Animations**: Smooth transitions and micro-interactions using Framer Motion.
+- **Responsive**: Fully optimized for mobile, tablet, and desktop.
+- **Mock Analytics**: Real-time dashboard visualization using React Query and mock API.
+- **SEO Optimized**: Built-in Next.js Metadata API for OpenGraph and Twitter cards.
 
 ## Getting Started
 
-First, run the development server:
+1.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+2.  **Run the development server**:
+    ```bash
+    npm run dev
+    ```
+
+3.  **Open [http://localhost:3000](http://localhost:3000)** to view the site.
+
+## Customization
+
+### Theme & Colors
+
+The primary color is defined in `app/globals.css`:
+
+```css
+:root {
+  --color-primary: #fffc00;
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Change this variable to update the brand color globally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Analytics Data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The analytics data is mocked in `app/api/analytics/mock/route.ts`. To integrate real YouTube API:
 
-## Learn More
+1.  Create a new route handler (e.g., `app/api/analytics/route.ts`).
+2.  Fetch data from YouTube Data API.
+3.  Update `components/AnalyticsPanel.tsx` to fetch from the real endpoint.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `components/`: Reusable UI components (Hero, Header, etc.).
+- `app/`: Next.js App Router pages and API routes.
+- `public/`: Static assets.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech Stack
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 15+ (App Router)
+- TailwindCSS v4
+- Framer Motion
+- React Query
+- Heroicons
+- next-themes
