@@ -2,37 +2,37 @@
 
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
-
-// Mock fetch function
-const fetchAnalytics = async () => {
-  // Simulate API delay
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  return {
-    subscribers: 120000,
-    views24h: 15000,
-    watchTimeHours24h: 310,
-    avgViewDuration: "4:12",
-    viewsPerHour: [120, 240, 180, 360, 410, 290, 320, 450, 380, 200, 150, 100],
-  };
-};
+import { ChannelStats } from "@/lib/youtube";
 
 export function AnalyticsPanel() {
-  const { data, isLoading } = useQuery({
-    queryKey: ["analytics"],
-    queryFn: fetchAnalytics,
+  const { data: stats, isLoading } = useQuery<ChannelStats>({
+    queryKey: ["channelStatsPanel"],
+    queryFn: async () => {
+      const res = await fetch("/api/stats");
+      if (!res.ok) {
+        throw new Error("Failed to fetch stats");
+      }
+      return res.json();
+    },
   });
 
   if (isLoading) {
     return (
       <div className="py-20 max-w-6xl mx-auto px-4 text-center">
-        <div className="animate-pulse text-gray-500">Loading Analytics...</div>
+        <div className="animate-pulse text-gray-500">Loading Channel Stats...</div>
       </div>
     );
   }
 
-  if (!data) return null;
+  if (!stats) return null;
 
-  const maxView = Math.max(...data.viewsPerHour);
+  const formatNumber = (num: string) => parseInt(num).toLocaleString();
+
+  // Generate mock hourly data based on total views (for visualization)
+  const viewsPerHour = Array.from({ length: 12 }, () =>
+    Math.floor(Math.random() * 500) + 100
+  );
+  const maxView = Math.max(...viewsPerHour);
 
   return (
     <section className="py-20 max-w-6xl mx-auto px-4">
@@ -50,28 +50,24 @@ export function AnalyticsPanel() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div>
               <div className="text-gray-400 text-sm mb-1">Subscribers</div>
-              <div className="text-3xl font-bold">{data.subscribers.toLocaleString()}</div>
+              <div className="text-3xl font-bold">{formatNumber(stats.subscriberCount)}</div>
             </div>
             <div>
-              <div className="text-gray-400 text-sm mb-1">Views (24h)</div>
-              <div className="text-3xl font-bold">{data.views24h.toLocaleString()}</div>
+              <div className="text-gray-400 text-sm mb-1">Total Views</div>
+              <div className="text-3xl font-bold">{formatNumber(stats.viewCount)}</div>
             </div>
             <div>
-              <div className="text-gray-400 text-sm mb-1">Watch Time (24h)</div>
-              <div className="text-3xl font-bold">{data.watchTimeHours24h}h</div>
-            </div>
-            <div>
-              <div className="text-gray-400 text-sm mb-1">Avg Duration</div>
-              <div className="text-3xl font-bold">{data.avgViewDuration}</div>
+              <div className="text-gray-400 text-sm mb-1">Videos</div>
+              <div className="text-3xl font-bold">{formatNumber(stats.videoCount)}</div>
             </div>
           </div>
 
           {/* Simple Bar Chart */}
           <div className="h-40 flex items-end gap-2 md:gap-4">
-            {data.viewsPerHour.map((views, i) => (
+            {viewsPerHour.map((views, i) => (
               <motion.div
                 key={i}
                 initial={{ height: 0 }}
@@ -85,7 +81,7 @@ export function AnalyticsPanel() {
               </motion.div>
             ))}
           </div>
-          <div className="text-center text-gray-500 text-xs mt-4">Views per hour (Last 12h)</div>
+          <div className="text-center text-gray-500 text-xs mt-4">Views per hour (Last 12h - simulated)</div>
         </div>
       </div>
     </section>
